@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommended Dramas | Netflix Style</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <button class="menu-toggle" id="menuToggle" title="Open menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">
+                <h1>📺 Drama<span class="highlight">Flix</span></h1>
+            </div>
+            <nav class="nav" id="navMenu">
+                <a href="#korean" class="nav-link">Korean</a>
+                <a href="#chinese" class="nav-link">Chinese</a>
+                <a href="#thai" class="nav-link">Thai</a>
+                <a href="#japanese" class="nav-link">Japanese</a>
+                <select id="genreFilter" class="genre-filter">
+                    <option value="all">All Genres</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Comedy">Comedy</option>
+                    <option value="BL">BL</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Thriller">Thriller</option>
+                    <option value="Action">Action</option>
+                    <option value="Historical">Historical</option>
+                    <option value="Crime">Crime</option>
+                    <option value="Medical">Medical</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Esports">Esports</option>
+                    <option value="Music">Music</option>
+                </select>
+            </nav>
+            <div class="header-actions">
+                <div class="search-box" id="searchBox">
+                    <i class="fas fa-search" id="searchIcon"></i>
+                    <input type="text" id="searchInput" placeholder="Search dramas...">
+                </div>
+                <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Scrolling Background -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="hero-slide active"
+                style="background-image: url('https://images.unsplash.com/photo-1594908900066-3f47337549d8?w=1920&h=600&fit=crop')">
+            </div>
+            <div class="hero-slide"
+                style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1920&h=600&fit=crop')">
+            </div>
+            <div class="hero-slide"
+                style="background-image: url('https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=1920&h=600&fit=crop')">
+            </div>
+            <div class="hero-slide"
+                style="background-image: url('https://images.unsplash.com/photo-1574267432644-f610f34a6ad1?w=1920&h=600&fit=crop')">
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Recommended Dramas</h1>
+            <p class="hero-subtitle">Your curated collection of amazing Asian dramas</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">390+</span>
+                    <span class="stat-label">Total Dramas</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Languages</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Drama Sections -->
+    <main class="main-content">
+        <!-- Korean Dramas -->
+        <section class="drama-section" id="korean">
+            <h2 class="section-title">
+                <span class="flag">🇰🇷</span> Korean Dramas
+            </h2>
+            <div class="drama-grid" id="koreanGrid"></div>
+        </section>
+
+        <!-- Chinese Dramas -->
+        <section class="drama-section" id="chinese">
+            <h2 class="section-title">
+                <span class="flag">🇨🇳</span> Chinese Dramas
+            </h2>
+            <div class="drama-grid" id="chineseGrid"></div>
+        </section>
+
+        <!-- Thai Dramas -->
+        <section class="drama-section" id="thai">
+            <h2 class="section-title">
+                <span class="flag">🇹🇭</span> Thai Dramas
+            </h2>
+            <div class="drama-grid" id="thaiGrid"></div>
+        </section>
+
+        <!-- Japanese Dramas -->
+        <section class="drama-section" id="japanese">
+            <h2 class="section-title">
+                <span class="flag">🇯🇵</span> Japanese Dramas
+            </h2>
+            <div class="drama-grid" id="japaneseGrid"></div>
+        </section>
+    </main>
+
+    <!-- Modal for Drama Details -->
+    <div class="modal" id="dramaModal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-content-wrapper">
+                <div class="modal-poster-container" style="display: none;">
+                    <img id="modalPoster" src="" alt="Drama Poster" class="modal-poster-img" style="display: none;">
+                </div>
+                <div class="modal-details">
+                    <div class="modal-header">
+                        <h2 class="modal-title" id="modalTitle"></h2>
+                        <span class="modal-language" id="modalLanguage"></span>
+                    </div>
+                    <div class="modal-body">
+                        <p class="modal-description" id="modalDescription"></p>
+                        <div class="modal-info">
+                            <div class="info-item">
+                                <i class="fas fa-star"></i>
+                                <span id="modalGenre"></span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-calendar"></i>
+                                <span id="modalYear"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" title="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Created with ❤️ by Praveena | Total Dramas Watched: 390+</p>
+    </footer>
+
+    <script src="dramas.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
